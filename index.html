@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEKOPANEL — Duvar Paneli & Dekorasyon (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#E8580A;--gd:#C44A08;--gl:#FED7AA;--d:#0A0A0A;--d2:#111;--d3:#181818;--d4:#202020;--d5:#2A2A2A;--t:#E0D8CC;--m:#7A7060;--w:#F5F0E8;--red:#B52A1A;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--d);color:var(--t);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+button{font-family:'DM Sans',sans-serif;}
+
+/* TICKER */
+.ticker{background:linear-gradient(90deg,#14100a,#1e1508,#14100a);padding:9px 0;overflow:hidden;border-bottom:1px solid rgba(232,88,10,.18);}
+.ticker-t{display:flex;width:max-content;animation:tick 40s linear infinite;}
+.ticker-t span{white-space:nowrap;padding:0 44px;font-size:11.5px;font-weight:500;color:var(--gl);letter-spacing:.8px;}
+.ticker-t span::before{content:"◆";margin-right:14px;font-size:7px;opacity:.6;}
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* HEADER */
+header{background:rgba(10,10,10,.98);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,88,10,.1);position:sticky;top:0;z-index:1000;}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:80px;gap:20px;}
+.logo-a{display:flex;align-items:center;gap:12px;flex-shrink:0;cursor:pointer;}
+.logo-fb{display:flex;flex-direction:column;}
+.logo-fb .bn{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--gold);letter-spacing:3px;line-height:1;}
+.logo-fb .bs{font-size:8.5px;letter-spacing:4px;color:var(--m);text-transform:uppercase;margin-top:4px;}
+.hdr-srch{flex:1;max-width:440px;display:flex;align-items:stretch;background:var(--d3);border:1px solid rgba(232,88,10,.16);}
+.hdr-srch input{flex:1;background:transparent;border:none;outline:none;padding:0 16px;color:var(--t);font-size:13px;min-width:0;}
+.hdr-srch input::placeholder{color:var(--m);}
+.hdr-srch button{background:var(--gold);border:none;padding:0 15px;cursor:pointer;color:#0A0A0A;display:flex;align-items:center;}
+.hdr-srch svg{width:15px;height:15px;display:block;}
+.hdr-r{display:flex;align-items:center;gap:14px;}
+.hl{color:var(--m);font-size:12.5px;display:flex;align-items:center;gap:6px;transition:color .3s;cursor:pointer;}
+.hl:hover{color:var(--gold);}
+.wa-hl{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff!important;padding:9px 15px;font-weight:600;font-size:12px!important;border-radius:3px;}
+.mob-btn{display:none;background:none;border:none;color:var(--t);cursor:pointer;padding:6px;}
+
+/* HEADER CART BUTTON */
+.cart-hdr-btn {
+  background: transparent;
+  border: 1px solid rgba(232,88,10,.25);
+  color: var(--t);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.cart-hdr-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(232,88,10,.05);
+}
+.cart-hdr-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.cart-hdr-badge {
+  background: var(--gold);
+  color: #0A0A0A;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* NAV */
+.dsk-nav{background:var(--d2);border-bottom:1px solid rgba(232,88,10,.07);}
+.nav-in{display:flex;align-items:center;justify-content:center;padding:0 40px;overflow-x:auto;scrollbar-width:none;}
+.nav-in::-webkit-scrollbar{display:none;}
+.nav-in a{color:#D4CCC0;padding:12px 14px;font-size:11.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;transition:color .3s;position:relative;white-space:nowrap;cursor:pointer;}
+.nav-in a:hover,.nav-in a.act{color:var(--gold);}
+.nav-in a.act::after{content:'';position:absolute;bottom:0;left:14px;right:14px;height:2px;background:var(--gold);}
+.mob-nav{display:none;background:var(--d2);border-top:1px solid rgba(232,88,10,.08);}
+.mob-nav a{display:block;padding:12px 20px;font-size:13px;color:var(--t);border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;}
+
+/* SLIDER */
+.slider-w{position:relative;overflow:hidden;background:var(--d2);}
+.slides-t{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1);}
+.slide{min-width:100%;position:relative;aspect-ratio:12/5;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--d3);}
+.slide img{width:100%;height:100%;object-fit:contain;display:block;}
+.s-arr{position:absolute;top:50%;transform:translateY(-50%);background:rgba(10,10,10,.6);border:1px solid rgba(232,88,10,.2);color:var(--gold);width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;transition:.3s;}
+.s-arr:hover{background:var(--gold);color:#0A0A0A;}
+.s-prev{left:16px;}.s-next{right:16px;}
+.s-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5;}
+.s-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:.3s;}
+.s-dot.on{background:var(--gold);width:22px;border-radius:4px;}
+
+/* KATEGORİ */
+.cat-bar{background:var(--d2);border-bottom:1px solid rgba(255,255,255,.05);position:sticky;top:80px;z-index:99;}
+.cat-bar-in{display:flex;gap:6px;padding:10px 40px;overflow-x:auto;scrollbar-width:none;}
+.cat-bar-in::-webkit-scrollbar{display:none;}
+.cb{background:transparent;border:1px solid rgba(232,88,10,.2);color:var(--m);padding:7px 16px;font-size:11.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:.3s;white-space:nowrap;}
+.cb:hover{border-color:var(--gold);color:var(--gold);}
+.cb.on{background:var(--gold);border-color:var(--gold);color:#0A0A0A;}
+
+/* ÜRÜN GRID */
+.sec{padding:40px;}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.sec-hd h2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--w);}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+
+/* ÜRÜN KARTI */
+.pc{background:var(--d3);border:1px solid rgba(255,255,255,.04);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;justify-content:space-between;}
+.pc:hover{border-color:rgba(232,88,10,.35);transform:translateY(-6px);box-shadow:0 12px 24px rgba(232,88,10,.12);}
+.pc-img{width:100%;aspect-ratio:1/1;background:#ffffff;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(0,0,0,0.05);}
+.pc-img img{width:100%;height:100%;object-fit:contain;transition:transform .5s ease;padding:8px;}
+.pc:hover .pc-img img{transform:scale(1.02);}
+.pc-no{color:rgba(232,88,10,.08);display:flex;align-items:center;justify-content:center;width:100%;height:100%;}
+.pc-bdg{position:absolute;top:10px;left:10px;font-size:9px;font-weight:700;padding:4px 9px;letter-spacing:.8px;text-transform:uppercase;border-radius:2px;z-index:2;}
+.bn{background:var(--gold);color:#0A0A0A;}.bs{background:var(--d5);color:var(--gold);border:1px solid rgba(232,88,10,.3);}
+.pc-body{padding:18px;display:flex;flex-direction:column;flex:1;}
+.pc-body h3{font-size:13.5px;font-weight:500;color:var(--t);letter-spacing:.3px;line-height:1.45;margin-bottom:8px;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pc-code{font-size:10px;color:var(--m);margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase;}
+.pc-price-wrap{display:flex;align-items:baseline;gap:6px;margin-bottom:2px;}
+.pc-price{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--gold);}
+.pc-old{font-size:13px;color:var(--m);text-decoration:line-through;}
+.pc-unit{font-size:10.5px;color:var(--m);margin-bottom:14px;}
+.pc-foot{display:flex;gap:8px;margin-top:auto;}
+.pc-btn{flex:1;padding:10px 8px;font-size:10.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:.3s;border:none;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:6px;}
+.pc-i{background:transparent;border:1px solid rgba(255,255,255,.1);color:var(--m);}
+.pc-i:hover{border-color:var(--gold);color:var(--gold);background:rgba(232,88,10,.05);}
+.pc-q{background:linear-gradient(135deg,var(--gold),var(--gd));color:#0A0A0A;font-weight:700;}
+.pc-q:hover{opacity:.9;transform:scale(1.02);}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);}
+.modal-bg.open{display:flex;}
+.modal-box{background:var(--d2);width:min(860px,96vw);max-height:92vh;overflow-y:auto;border:1px solid rgba(232,88,10,.12);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.6);}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;background:var(--d2);z-index:1;}
+.modal-hd h2{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--w);font-weight:600;}
+.modal-cls{background:none;border:none;color:var(--m);font-size:20px;cursor:pointer;padding:2px 6px;transition:color .2s;}
+.modal-cls:hover{color:var(--gold);}
+.modal-body{display:grid;grid-template-columns:1fr 1fr;}
+.modal-gallery{background:var(--d3);padding:24px;border-right:1px solid rgba(255,255,255,.04);}
+.modal-main-img{aspect-ratio:1;overflow:hidden;background:#ffffff;display:flex;align-items:center;justify-content:center;margin-bottom:12px;border:1px solid rgba(0,0,0,.05);}
+.modal-main-img img{width:100%;height:100%;object-fit:contain;padding:12px;}
+.modal-thumbs{display:flex;gap:8px;flex-wrap:wrap;}
+.modal-thumb{width:62px;height:62px;overflow:hidden;border:2px solid transparent;border-radius:4px;cursor:pointer;background:#ffffff;display:flex;align-items:center;justify-content:center;}
+.modal-thumb:hover,.modal-thumb.act{border-color:var(--gold);}
+.modal-thumb img{width:100%;height:100%;object-fit:contain;padding:2px;}
+.modal-info{padding:24px;display:flex;flex-direction:column;gap:12px;}
+.m-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--w);line-height:1.25;}
+.m-code{font-size:11px;color:var(--m);letter-spacing:1px;text-transform:uppercase;}
+.m-price{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--gold);}
+.m-old{font-size:16px;color:var(--m);text-decoration:line-through;margin-left:8px;}
+.m-unit{font-size:12px;color:var(--m);margin-top:-6px;}
+.m-desc{font-size:13.5px;line-height:1.75;color:var(--t);margin-top:6px;white-space:pre-wrap;}
+.wa-big{width:100%;margin-top:auto;padding:14px;background:linear-gradient(135deg,var(--gold),var(--gd));color:#0A0A0A;border:none;font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.3s;border-radius:4px;}
+.wa-big:hover{opacity:.9;transform:scale(1.01);}
+.wa-secondary {
+  background: transparent;
+  border: 1px solid rgba(34,197,94,0.4);
+  color: #22c55e!important;
+  margin-top: 8px;
+}
+.wa-secondary:hover {
+  background: rgba(34,197,94,0.05);
+  border-color: #22c55e;
+}
+
+/* BANKA/IBAN */
+.pg-hd{padding:32px 40px 0;border-bottom:1px solid rgba(255,255,255,.05);margin-bottom:0;}
+.pg-bc{font-size:12px;color:var(--m);margin-bottom:8px;}
+.pg-bc a{color:var(--m);cursor:pointer;} .pg-bc a:hover{color:var(--gold);}
+.pg-hd h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--w);padding-bottom:20px;}
+.pg-body{padding:32px 40px;}
+.bank{background:var(--d3);border:1px solid rgba(232,88,10,.12);padding:20px 24px;margin-bottom:12px;}
+.bank strong{display:block;font-size:13px;color:var(--gold);margin-bottom:6px;letter-spacing:.5px;}
+.bank p{font-size:13px;color:var(--t);line-height:1.8;}
+.iban-val{font-size:16px;font-weight:700;color:var(--w);letter-spacing:2px;margin-top:4px;}
+
+/* SHOPPING CART DRAWER */
+.cart-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 3000;
+  display: none;
+  justify-content: flex-end;
+}
+.cart-drawer-backdrop.open {
+  display: flex;
+}
+.cart-drawer {
+  width: min(440px, 100vw);
+  height: 100%;
+  background: var(--d2);
+  border-left: 1px solid rgba(232, 88, 10, 0.15);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cart-drawer-backdrop.open .cart-drawer {
+  transform: translateX(0);
+}
+.cart-drawer-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.cart-drawer-hd h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: var(--w);
+  font-weight: 600;
+}
+.cart-drawer-cls {
+  background: none;
+  border: none;
+  color: var(--m);
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s;
+}
+.cart-drawer-cls:hover {
+  color: var(--gold);
+}
+.cart-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.cart-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+.cart-item-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.05);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cart-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+.cart-item-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--t);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+}
+.cart-item-code {
+  font-size: 10px;
+  color: var(--m);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.cart-item-price {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.cart-item-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cart-qty-btn {
+  width: 24px;
+  height: 24px;
+  background: var(--d4);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--t);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.cart-qty-btn:hover {
+  background: var(--gold);
+  color: #0A0A0A;
+  border-color: var(--gold);
+}
+.cart-item-qty {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 22px;
+  text-align: center;
+}
+.cart-item-del {
+  background: none;
+  border: none;
+  color: var(--m);
+  cursor: pointer;
+  padding: 4px;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.cart-item-del:hover {
+  color: var(--red);
+}
+.cart-drawer-ft {
+  padding: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--d3);
+}
+.cart-summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--m);
+  margin-bottom: 8px;
+}
+.total-price-line {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--w);
+  margin-top: 12px;
+  margin-bottom: 20px;
+  border-top: 1px dashed rgba(255,255,255,0.08);
+  padding-top: 12px;
+}
+.total-price-line span:last-child {
+  color: var(--gold);
+}
+.checkout-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--gold), var(--gd));
+  border: none;
+  color: #0A0A0A;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.checkout-btn:hover {
+  opacity: 0.9;
+}
+.cart-empty-msg {
+  text-align: center;
+  color: var(--m);
+  font-size: 13.5px;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* CHECKOUT LAYOUT */
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+}
+.co-form-panel {
+  background: var(--d3);
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 8px;
+}
+.co-form-panel label {
+  display: block;
+  font-size: 12px;
+  color: var(--m);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.co-input {
+  width: 100%;
+  background: var(--d4);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--t);
+  padding: 12px 16px;
+  font-size: 13px;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.co-input:focus {
+  border-color: var(--gold);
+}
+.co-form-group {
+  margin-bottom: 20px;
+}
+.co-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.co-box {
+  background: var(--d3);
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 8px;
+}
+.co-box-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: var(--w);
+  font-weight: 600;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  padding-bottom: 8px;
+}
+.co-summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.co-summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--w);
+  border-top: 1px dashed rgba(255,255,255,0.08);
+  padding-top: 16px;
+  margin-top: 14px;
+}
+.co-summary-total-price {
+  color: var(--gold);
+  font-size: 21px;
+}
+.co-iban-box {
+  background: var(--d2);
+  border: 1px solid rgba(232,88,10,0.12);
+  padding: 16px;
+  border-radius: 6px;
+  position: relative;
+  cursor: pointer;
+}
+.co-iban-val {
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--w);
+  letter-spacing: 1px;
+  background: var(--d4);
+  padding: 10px;
+  border-radius: 4px;
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.co-iban-val span:last-child {
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* FOOTER */
+footer{background:var(--d2);border-top:1px solid rgba(232,88,10,.08);padding:48px 40px 24px;}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px;}
+.ft-brand{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--gold);letter-spacing:3px;margin-bottom:10px;}
+.ft-desc{font-size:13px;color:var(--m);line-height:1.8;margin-bottom:16px;}
+.ft-soc{display:flex;gap:10px;}
+.ft-soc a{width:34px;height:34px;border:1px solid rgba(232,88,10,.2);display:flex;align-items:center;justify-content:center;color:var(--m);font-size:14px;transition:.3s;}
+.ft-soc a:hover{border-color:var(--gold);color:var(--gold);}
+.ft-col h4{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.ft-col a,.ft-col p{display:block;font-size:13px;color:var(--m);line-height:2.2;cursor:pointer;transition:color .3s;}
+.ft-col a:hover{color:var(--t);}
+.ft-bot{border-top:1px solid rgba(255,255,255,.05);padding-top:20px;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--m);}
+.ft-bot a{color:var(--gold);}
+
+/* WİXMEDYA */
+.wix-sig{background:#080808;text-align:center;padding:10px;font-size:11px;color:#444;}
+.wix-sig a{color:var(--gold);}
+
+/* SEARCH DROP */
+.srch-drop{position:absolute;top:80px;left:50%;transform:translateX(-50%);width:440px;background:var(--d3);border:1px solid rgba(232,88,10,.2);z-index:999;display:none;max-height:320px;overflow-y:auto;}
+.srch-drop.open{display:block;}
+.srch-item{display:flex;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;align-items:center;}
+.srch-item:hover{background:var(--d4);}
+.srch-item img{width:42px;height:42px;object-fit:contain;background:#ffffff;border:1px solid rgba(0,0,0,0.05);padding:2px;}
+.srch-item .si-name{font-size:12.5px;color:var(--t);}
+.srch-item .si-price{font-size:12px;color:var(--gold);}
+
+/* MOBİL */
+@media(max-width:900px){
+  .hdr{padding:0 16px;height:64px;}
+  .hdr-srch{display:none;}
+  .mob-btn{display:flex;}
+  .dsk-nav{display:none;}
+  .cat-bar{top:64px;}
+  .cat-bar-in{padding:8px 12px;}
+  .sec{padding:20px 12px;}
+  .pg{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .modal-body{grid-template-columns:1fr;}
+  .modal-gallery{border-right:none;border-bottom:1px solid rgba(255,255,255,.04);}
+  .ft-grid{grid-template-columns:1fr;gap:24px;}
+  .ft-bot{flex-direction:column;gap:6px;text-align:center;}
+  .checkout-layout {grid-template-columns:1fr!important;gap:24px;}
+  .cart-hdr-btn {padding: 6px 10px; font-size: 11px;}
+  .cart-hdr-btn span span {display: none;}
+}
+@media(max-width:480px){
+  .pg{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-t" id="tickerT">
+  <span>Bayimiz Olmak İster Misiniz?</span><span>Türkiye Genelinde Hızlı Kargo</span><span>Toptan Satış İmkânı</span><span>MDF Panel</span><span>Lambri</span><span>Akustik Panel</span><span>Duvar Çıtası</span><span>Süpürgelik</span><span>Osmanlı Motifler</span>
+  <span>Bayimiz Olmak İster Misiniz?</span><span>Türkiye Genelinde Hızlı Kargo</span><span>Toptan Satış İmkânı</span><span>MDF Panel</span><span>Lambri</span><span>Akustik Panel</span><span>Duvar Çıtası</span><span>Süpürgelik</span><span>Osmanlı Motifler</span>
+</div></div>
+
+<header>
+  <div class="hdr">
+    <div class="logo-a" onclick="goHome()">
+      <div class="logo-fb">
+        <span class="bn" id="bName">DEKOPANEL</span>
+        <span class="bs" id="bSub">dekopanel.com.tr</span>
+      </div>
+    </div>
+    <div class="hdr-srch">
+      <input type="text" id="srchInp" placeholder="Ürün adı veya stok kodu..." autocomplete="off" oninput="liveSearch(this.value)" onblur="setTimeout(closeSrch,200)">
+      <button onclick="doSearch()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+    </div>
+    <div class="hdr-r">
+      <!-- SHOPPING CART TRIGGER -->
+      <button class="cart-hdr-btn" onclick="toggleCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span>Sepetim </span>
+        <span class="cart-hdr-badge" id="cartCount">0</span>
+      </button>
+
+      <a id="waHdr" class="hl wa-hl" href="https://wa.me/905320000000" target="_blank">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg>
+        WhatsApp
+      </a>
+      <span class="hl" onclick="goPage('contact')">İletişim</span>
+      <button class="mob-btn" onclick="toggleMob()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="dsk-nav"><div class="nav-in" id="navIn"></div></nav>
+  <div class="mob-nav" id="mobNav"></div>
+</header>
+
+<div class="srch-drop" id="srchDrop"></div>
+<main id="main"></main>
+
+<!-- SHOPPING CART DRAWER HTML -->
+<div class="cart-drawer-backdrop" id="cartDrawerBackdrop" onclick="if(event.target===this)toggleCart(false)">
+  <div class="cart-drawer">
+    <div class="cart-drawer-hd">
+      <h3>Alışveriş Sepetim</h3>
+      <button class="cart-drawer-cls" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+    <div class="cart-drawer-ft" id="cartDrawerFt">
+      <div class="cart-summary-line">
+        <span>Toplam Ürün:</span>
+        <span id="cartSummaryQty">0 Adet</span>
+      </div>
+      <div class="cart-summary-line total-price-line">
+        <span>Genel Toplam:</span>
+        <span id="cartSummaryTotal">0.00 ₺</span>
+      </div>
+      <button class="checkout-btn" onclick="openCheckout()">
+        Siparişi Tamamla (Havale)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="prodModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-hd"><h2>Ürün Detayı</h2><button class="modal-cls" onclick="closeModal()">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<footer id="ftEl"></footer>
+<div class="wix-sig">Web Tasarım: <a href="https://wixmedya.com" target="_blank">WixMedya — Reklam ve Web Hizmetleri</a></div>
+
+<script>
+// STATIC MOCK DATA FOR GITHUB PAGES PREVIEW
+var _SETTINGS = {"brandName":"DEKOPANEL","brandSub":"dekopanel.com.tr","phone":"0542 646 12 65","whatsapp":"905426461265","email":"info@dekopanel.com.tr","address":"Mimar Sinan Mh. Şht. Savcı Hakan Kılıç Cd. Mustafa Özsüllü Apt. No:56/A KONYA","instagram":"https://www.instagram.com/dekorcum_toptan","facebook":"https://www.facebook.com/Dekorcum-Yapi","iban":"TR50 0020 5000 0906 9134 0000 01","ibanName":"Yıldırım Doğan Dekorcum Yapı","about":"Dekopanel olarak duvar çıtaları, MDF paneller, tavan \u0026 duvar lambrileri ve dekorasyon ürünleri sunuyoruz. Tüm ürünlerimiz yüksek kalite standardında üretilmektedir.","logo":"logo_1779182870_7517.jpg"};
+var _CATS = [{"id":1,"name":"MDF Panel","active":true},{"id":2,"name":"Tavan \u0026 Duvar Lambri","active":true},{"id":3,"name":"Duvar Çıtası","active":true},{"id":4,"name":"Motifler","active":true},{"id":5,"name":"Duvar Bordürleri","active":true},{"id":6,"name":"Süpürgelikler","active":true}];
+var _PRODS = [{"id":39,"name":"SU YEŞİLİ MDF DUVAR PANELİ","code":"DMP-SU YEŞİLİ","catId":1,"price":330,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 60x120 cm\u003cbr\u003eKalınlık: 12 mm\u003cbr\u003eLak boyalı yüzey.\u003cbr\u003e\u003cbr\u003eSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_39_1779277271_2295.jpg","extraImgs":[]},{"id":40,"name":"ANTRASİT MDF DUVAR PANELİ","code":"DMP-ANTRASİT LMD-117","catId":1,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 60x120 cm\nKalınlık: 12 mm\nLak boyalı yüzey.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_40.jpg","extraImgs":[]},{"id":41,"name":"KAYA GRİ MDF DUVAR PANELİ","code":"DMP-KAYA GRİ","catId":1,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 60x120 cm\nKalınlık: 12 mm\nLak boyalı yüzey.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_41.jpg","extraImgs":[]},{"id":42,"name":"FIRTINA GRİ DUVAR PANELİ","code":"DMP-FIRTINA GRİ 112-E-2","catId":1,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 60x120 cm\nKalınlık: 12 mm\nLak boyalı yüzey.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_42.jpg","extraImgs":[]},{"id":43,"name":"TEAK SİYAH MDF DUVAR PANELİ","code":"DMP-TEAK SİYAH","catId":1,"price":330,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 60x120 cm\nKalınlık: 12 mm\nLak boyalı yüzey.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_43.jpg","extraImgs":[]},{"id":44,"name":"SATEN BEYAZ MDF DUVAR PANELİ","code":"DMP-SATEN BEYAZ","catId":1,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 60x120 cm\nKalınlık: 12 mm\nLak boyalı yüzey.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_44.jpg","extraImgs":[]},{"id":45,"name":"AY TAŞI MDF DUVAR PANELİ","code":"DMP-AYTAŞI","catId":1,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 60x120 cm\nKalınlık: 12 mm\nLak boyalı yüzey.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_45.jpg","extraImgs":[]},{"id":46,"name":"ANADOLU CEVİZ MDF DUVAR PANELİ","code":"DMP-ANADOLU CEVİZ","catId":1,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 60x120 cm\nKalınlık: 12 mm\nLak boyalı yüzey.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_46.jpg","extraImgs":[]},{"id":47,"name":"TEAK MDF DUVAR PANELİ","code":"DMP-TEAK","catId":1,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 60x120 cm\nKalınlık: 12 mm\nLak boyalı yüzey.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_47.jpg","extraImgs":[]},{"id":48,"name":"CAPPUCİNO MDF DUVAR PANELİ","code":"DMP-CAPPUCİNO","catId":1,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 60x120 cm\nKalınlık: 12 mm\nLak boyalı yüzey.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_48.jpg","extraImgs":[]},{"id":49,"name":"KÜBA MDF DUVAR PANELİ","code":"DMP-KÜBA","catId":1,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 60x120 cm\nKalınlık: 12 mm\nLak boyalı yüzey.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_49.jpg","extraImgs":[]},{"id":16,"name":"KAHVE CEVİZ ALFA DUVAR PANELİ","code":"DP-ALFA-23014","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\u003cbr\u003eKalınlık: 8 mm\u003cbr\u003e\u003cbr\u003eSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_16_1779197437_8026.jpg","extraImgs":["uploads/extra_16_1_1779197437_6373.jpg"]},{"id":17,"name":"ANTİK GRİ SİYAH ALFA DUVAR PANELİ","code":"DP-ALFA-44","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_17.jpg","extraImgs":[]},{"id":18,"name":"MEŞE SİYAH ALFA DUVAR PANELİ","code":"DP-ALFA-127","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_18.jpg","extraImgs":[]},{"id":19,"name":"BUDAKLI KAHVE SİYAH ALFA DUVAR PANELİ","code":"DP-ALFA-1754","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_19.jpg","extraImgs":[]},{"id":20,"name":"KAHVE SİYAH ALFA DUVAR PANELİ","code":"DP-ALFA-31044","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_20.jpg","extraImgs":[]},{"id":21,"name":"ANTRASİT ALFA DUVAR PANELİ","code":"DP-ALFA-FULL ANTRASİT","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_21.jpg","extraImgs":[]},{"id":22,"name":"BOYANABİLİR ALFA DUVAR PANELİ","code":"DP-ALFA-BOYANABİLİR","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\nBoyanabilir yüzey.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_22.jpg","extraImgs":[]},{"id":23,"name":"ANTRASİT SİYAH ALFA DUVAR PANELİ","code":"DP-ALFA-SİYAH ANTRASİT","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_23.jpg","extraImgs":[]},{"id":24,"name":"MEŞE SİYAH BETA DUVAR PANELİ","code":"DP-BETA-127","catId":2,"price":250,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_24.jpg","extraImgs":[]},{"id":25,"name":"BUDAKLI KAHVE SİYAH BETA DUVAR PANELİ","code":"DP-BETA-1754","catId":2,"price":250,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_25.jpg","extraImgs":[]},{"id":26,"name":"CEVİZ SİYAH BETA DUVAR PANELİ","code":"DP-BETA-17195","catId":2,"price":250,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_26.jpg","extraImgs":[]},{"id":27,"name":"KAHVE SİYAH BETA DUVAR PANELİ","code":"DP-BETA-31044","catId":2,"price":250,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_27.jpg","extraImgs":[]},{"id":28,"name":"ANTRASİT SİYAH BETA DUVAR PANELİ","code":"DP-BETA-SİYAH ANTRASİT","catId":2,"price":250,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_28.jpg","extraImgs":[]},{"id":29,"name":"BOYANABİLİR BETA DUVAR PANELİ","code":"DP-BETA-BOYANABİLİR","catId":2,"price":250,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\nBoyanabilir yüzey.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_29.jpg","extraImgs":[]},{"id":30,"name":"ANTİK GRİ SİYAH BETA DUVAR PANELİ","code":"DP-BETA-44","catId":2,"price":250,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_30.jpg","extraImgs":[]},{"id":31,"name":"GOLD ANTİK GRİ OMEGA DUVAR PANELİ","code":"DP-OMEGA-44-GOLD","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\nGold detay.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_31.jpg","extraImgs":[]},{"id":32,"name":"GÜMÜŞ ANTİK GRİ OMEGA DUVAR PANELİ","code":"DP-OMEGA-44-GÜMÜŞ","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\nGümüş detay.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_32.jpg","extraImgs":[]},{"id":33,"name":"GOLD BUDAKLI KAHVE OMEGA DUVAR PANELİ","code":"DP-OMEGA-1754 GOLD","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\nGold detay.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_33.jpg","extraImgs":[]},{"id":34,"name":"GOLD CEVİZ OMEGA DUVAR PANELİ","code":"DP-OMEGA-17195","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\nGold detay.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_34.jpg","extraImgs":[]},{"id":35,"name":"GOLD KAHVE OMEGA DUVAR PANELİ","code":"DP-OMEGA-31044 GOLD","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\nGold detay.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_35.jpg","extraImgs":[]},{"id":36,"name":"GÜMÜŞ ANTİK SİYAH OMEGA DUVAR PANELİ","code":"DP-OMEGA-ANTİK SİYAH GÜMÜŞ","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\nGümüş detay.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_36.jpg","extraImgs":[]},{"id":37,"name":"GÜMÜŞ ANTRASİT OMEGA DUVAR PANELİ","code":"DP-OMEGA-ANTRASİT GÜMÜŞ","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\nGümüş detay.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_37.jpg","extraImgs":[]},{"id":38,"name":"GOLD ANTRASİT OMEGA DUVAR PANELİ","code":"DP-OMEGA-ANTRASİT GOLD","catId":2,"price":300,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Boyut: 120x20 cm\nKalınlık: 8 mm\nGold detay.\n\nSİTEDEKİ FİYATIMIZ 1 ADET PANEL İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_38.jpg","extraImgs":[]},{"id":1,"name":"4 CM BOYANABİLİR DUVAR ÇITASI","code":"DÇ-4020","catId":3,"price":85,"oldPrice":105,"unit":"adet","badge":"İndirim","active":true,"desc":"\u003cdiv\u003eEn : 4 cm\u003c/div\u003e\u003cdiv\u003eKalınlık : 2 cm\u003c/div\u003e\u003cdiv\u003eBoy : 240 cm\u003c/div\u003e\u003cdiv\u003eSİTEDEKİ FİYATIMIZ 1 BOY İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.\u003c/div\u003e\u003cdiv\u003eYaşam alanlarına modern mimari dokunuş kazandıran polimer duvar çıtalarımız , estetik görünümü ve uzun ömürlü yapısıyla dekorasyonda fark yaratır. Boyanabilir yüzeyi sayesinde dekorasyon tarzınıza kolayca uyum sağlar.\u003c/div\u003e\u003cdiv\u003eİstenilen ölçüde kesilerek silikon ile kolayca monte edilir. Silikon kuruyana kadar kağıt bant ile duvara tutturmanız gerekmektedir.\u003c/div\u003e\u003cdiv\u003eÜrün Özellikleri :\u0026nbsp;\u0026nbsp;\u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e\u003c/div\u003e\u003cdiv\u003eSuya ve neme dayanıklı yapıdadır.\u003c/div\u003e\u003cdiv\u003eKolay montaj imkanı sunar.\u003c/div\u003e\u003cdiv\u003eBoyanabilir yüzeye sahiptir.\u003c/div\u003e\u003cdiv\u003eModern ve dekoratif görünüm katar.\u003c/div\u003e\u003cdiv\u003eDarbelere karşı dayanıklı yapıdadır.\u003c/div\u003e\u003cdiv\u003eSilinebilir ve kolay temizlenebilir yüzeye sahiptir.\u003c/div\u003e\u003cdiv\u003eTüm iç mekanlarda kullanıma uygundur.\u003c/div\u003e\u003cdiv\u003eŞık ve estetik iç mekan tasarımı sağlar.\u003c/div\u003e","img":"uploads/prod_1_1779277225_8732.jpg","extraImgs":["uploads/extra_1_1_1779197207_8771.jpg","uploads/extra_1_1_1779197209_9985.jpg"]},{"id":2,"name":"2,5 CM BOYANABİLİR DUVAR ÇITASI","code":"DÇ-2515","catId":3,"price":66,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"En : 2,5 cm\nKalınlık : 1,5 cm\nBoy : 240 cm\n\nSİTEDEKİ FİYATIMIZ 1 BOY İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_2.jpg","extraImgs":[]},{"id":3,"name":"4 CM BOYANABİLİR DUVAR ÇITASI","code":"DÇ-4019","catId":3,"price":85,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"En : 4 cm\nKalınlık : 2 cm\nBoy : 240 cm\n\nSİTEDEKİ FİYATIMIZ 1 BOY İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_3.jpg","extraImgs":[]},{"id":4,"name":"2,5 CM BOYANABİLİR DUVAR ÇITASI","code":"DÇ-2515-B","catId":3,"price":66,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"En : 2,5 cm\nKalınlık : 1,5 cm\nBoy : 240 cm\n\nSİTEDEKİ FİYATIMIZ 1 BOY İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_4.jpg","extraImgs":[]},{"id":5,"name":"4 CM DÜZ BOYANABİLİR DUVAR ÇITASI","code":"DÇ-4010","catId":3,"price":85,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"En : 4 cm\nKalınlık : 2 cm\nBoy : 240 cm\n\nSİTEDEKİ FİYATIMIZ 1 BOY İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_5.jpg","extraImgs":[]},{"id":11,"name":"4 CM ÇITA GEÇMELİ POLİÜRETAN BOYANABİLİR SARMAŞIK KÖŞE MOTİFİ","code":"4 CM SARMAŞIK","catId":4,"price":110,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Çıta geçmeli sistem ile kolayca monte edilir.\nPolimer malzeme, boyanabilir yüzey.\n\nSİTEDEKİ FİYATIMIZ ADET İÇİN GEÇERLİDİR.","img":"uploads/prod_11.jpg","extraImgs":[]},{"id":12,"name":"4 CM ÇITA GEÇMELİ POLİÜRETAN BOYANABİLİR ELMAS KÖŞE MOTİFİ","code":"4 CM ELMAS","catId":4,"price":110,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Çıta geçmeli sistem ile kolayca monte edilir.\nPolimer malzeme, boyanabilir yüzey.\n\nSİTEDEKİ FİYATIMIZ ADET İÇİN GEÇERLİDİR.","img":"uploads/prod_12.jpg","extraImgs":[]},{"id":13,"name":"4 CM ÇITA GEÇMELİ POLİÜRETAN BOYANABİLİR KELEBEK KÖŞE MOTİFİ","code":"4 CM KELEBEK","catId":4,"price":110,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Çıta geçmeli sistem ile kolayca monte edilir.\nPolimer malzeme, boyanabilir yüzey.\n\nSİTEDEKİ FİYATIMIZ ADET İÇİN GEÇERLİDİR.","img":"uploads/prod_13.jpg","extraImgs":[]},{"id":14,"name":"4 CM ÇITA GEÇMELİ POLİÜRETAN BOYANABİLİR MELEK KÖŞE MOTİFİ","code":"4 CM MELEK","catId":4,"price":110,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Çıta geçmeli sistem ile kolayca monte edilir.\nPolimer malzeme, boyanabilir yüzey.\n\nSİTEDEKİ FİYATIMIZ ADET İÇİN GEÇERLİDİR.","img":"uploads/prod_14.jpg","extraImgs":[]},{"id":15,"name":"4 CM ÇITA GEÇMELİ POLİÜRETAN BOYANABİLİR DESENLİ KÖŞE MOTİFİ","code":"4 CM DESENLİ","catId":4,"price":110,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Çıta geçmeli sistem ile kolayca monte edilir.\nPolimer malzeme, boyanabilir yüzey.\n\nSİTEDEKİ FİYATIMIZ ADET İÇİN GEÇERLİDİR.","img":"uploads/prod_15.jpg","extraImgs":[]},{"id":6,"name":"6 CM BOYANABİLİR DUVAR BORDÜRÜ","code":"DB-6023","catId":5,"price":130,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"En : 6 cm\nBoy : 200 cm\n\nSİTEDEKİ FİYATIMIZ 1 BOY İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_6.jpg","extraImgs":[]},{"id":7,"name":"7 CM BOYANABİLİR DUVAR BORDÜRÜ","code":"DB-7015","catId":5,"price":150,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"En : 7 cm\nBoy : 200 cm\n\nSİTEDEKİ FİYATIMIZ 1 BOY İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_7.jpg","extraImgs":[]},{"id":8,"name":"10 CM BOYANABİLİR SÜPÜRGELİK","code":"DS-10015","catId":6,"price":255,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Yükseklik : 10 cm\nKalınlık : 1,5 cm\nBoy : 240 cm\n\nSİTEDEKİ FİYATIMIZ 1 BOY İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_8.jpg","extraImgs":[]},{"id":9,"name":"12 CM BOYANABİLİR SÜPÜRGELİK","code":"DS-12018","catId":6,"price":270,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Yükseklik : 12 cm\nKalınlık : 1,8 cm\nBoy : 240 cm\n\nSİTEDEKİ FİYATIMIZ 1 BOY İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_9.jpg","extraImgs":[]},{"id":10,"name":"12 CM LEDLİ BOYANABİLİR SÜPÜRGELİK","code":"DSL-12021","catId":6,"price":285,"oldPrice":null,"unit":"adet","badge":"","active":true,"desc":"Yükseklik : 12 cm\nKalınlık : 2,1 cm\nBoy : 240 cm\nLED kanal dahildir.\n\nSİTEDEKİ FİYATIMIZ 1 BOY İÇİN GEÇERLİDİR. TÜRKİYE\u0027NİN HER YERİNE KARGO İMKANI VARDIR. KARGO ÜCRETİ ALICIYA AİTTİR.","img":"uploads/prod_10.jpg","extraImgs":[]}];
+var _BANNERS = [{"id":1,"img":"uploads/banner_1_1779183779_6747.jpg","label":""},{"id":2,"img":"uploads/banner_2_1779183788_2551.jpg","label":""},{"id":3,"img":"uploads/banner_3_1779183796_2520.jpg","label":""},{"id":4,"img":"uploads/banner_4_1779183825_9206.jpg","label":""}];
+var SLIDES = [
+  {l:'MDF Panel Koleksiyonu'},
+  {l:'Akustik Yalıtım Panelleri'},
+  {l:'Osmanlı Motifler'},
+  {l:'Duvar Çıtası Serisi'}
+];
+
+// CART STATE
+var CART = [];
+
+function S(){ return _SETTINGS; }
+function C(){ return _CATS; }
+function P(){ return _PRODS; }
+function BN(){ return _BANNERS; }
+
+// LOCAL STORAGE CART OPERATIONS
+function loadCart() {
+  try {
+    var stored = localStorage.getItem('dekopanel_cart');
+    if (stored) {
+      CART = JSON.parse(stored);
+    }
+  } catch(e) {
+    CART = [];
+  }
+}
+
+function saveCart() {
+  localStorage.setItem('dekopanel_cart', JSON.stringify(CART));
+}
+
+function addToCart(id) {
+  var p = P().find(function(x){return x.id===id;});
+  if (!p) return;
+  var existing = CART.find(function(x){return x.id===id;});
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    CART.push({id: id, qty: 1});
+  }
+  saveCart();
+  updateCartUI();
+  toggleCart(true); // Open drawer automatically
+}
+
+function updateQty(id, delta) {
+  var existing = CART.find(function(x){return x.id===id;});
+  if (!existing) return;
+  existing.qty += delta;
+  if (existing.qty <= 0) {
+    CART = CART.filter(function(x){return x.id!==id;});
+  }
+  saveCart();
+  updateCartUI();
+}
+
+function removeFromCart(id) {
+  CART = CART.filter(function(x){return x.id!==id;});
+  saveCart();
+  updateCartUI();
+}
+
+function getCartTotal() {
+  return CART.reduce(function(acc, item) {
+    var p = P().find(function(x){return x.id===item.id;});
+    var price = p ? p.price : 0;
+    return acc + (price * item.qty);
+  }, 0);
+}
+
+function getCartQty() {
+  return CART.reduce(function(acc, item){return acc + item.qty;}, 0);
+}
+
+function updateCartUI() {
+  var qty = getCartQty();
+  var total = getCartTotal();
+  
+  var countEl = document.getElementById('cartCount');
+  if (countEl) countEl.textContent = qty;
+  
+  var summaryQtyEl = document.getElementById('cartSummaryQty');
+  if (summaryQtyEl) summaryQtyEl.textContent = qty + " Adet";
+  
+  var summaryTotalEl = document.getElementById('cartSummaryTotal');
+  if (summaryTotalEl) summaryTotalEl.textContent = total.toLocaleString('tr-TR', {minimumFractionDigits:2, maximumFractionDigits:2}) + " ₺";
+  
+  var bodyEl = document.getElementById('cartDrawerBody');
+  var ftEl = document.getElementById('cartDrawerFt');
+  
+  if (!bodyEl) return;
+  
+  if (CART.length === 0) {
+    bodyEl.innerHTML = '<div class="cart-empty-msg"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.4;color:var(--gold);"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Sepetiniz şu anda boş.</div>';
+    if (ftEl) ftEl.style.display = 'none';
+  } else {
+    if (ftEl) ftEl.style.display = 'block';
+    var html = '';
+    CART.forEach(function(item) {
+      var p = P().find(function(x){return x.id===item.id;});
+      if (!p) return;
+      var itemTotal = p.price * item.qty;
+      html += '<div class="cart-item">' +
+        '<div class="cart-item-img"><img src="' + p.img + '" alt=""></div>' +
+        '<div class="cart-item-info">' +
+          '<div class="cart-item-name">' + p.name + '</div>' +
+          '<div class="cart-item-code">' + p.code + '</div>' +
+          '<div class="cart-item-price">' + p.price.toLocaleString('tr-TR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' ₺</div>' +
+        '</div>' +
+        '<div class="cart-item-ctrl">' +
+          '<button class="cart-qty-btn" onclick="updateQty(' + p.id + ', -1)">-</button>' +
+          '<span class="cart-item-qty">' + item.qty + '</span>' +
+          '<button class="cart-qty-btn" onclick="updateQty(' + p.id + ', 1)">+</button>' +
+          '<button class="cart-item-del" onclick="removeFromCart(' + p.id + ')">✕</button>' +
+        '</div>' +
+      '</div>';
+    });
+    bodyEl.innerHTML = html;
+  }
+}
+
+function toggleCart(show) {
+  var el = document.getElementById('cartDrawerBackdrop');
+  if (!el) return;
+  if (show === undefined) {
+    show = !el.classList.contains('open');
+  }
+  if (show) {
+    el.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  } else {
+    el.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+function openCheckout() {
+  toggleCart(false);
+  goPage('checkout');
+}
+
+// ROUTING AND PAGE MANAGER
+var curPage = 'home';
+var curCat  = 0;
+var searchQ = '';
+var slideIdx = 0;
+var slideInt = null;
+
+function renderNav(){
+  var html = '<a class="' + (curPage==='home'&&curCat===0?'act':'') + '" onclick="filterCat(0)">TÜM ÜRÜNLER</a>';
+  C().forEach(function(c){
+    html += '<a class="' + (curPage==='home'&&curCat===c.id?'act':'') + '" onclick="filterCat(' + c.id + ')">' + c.name + '</a>';
+  });
+  document.getElementById('navIn').innerHTML = html;
+}
+
+function toggleMob(){
+  var m = document.getElementById('mobNav');
+  if(m.style.display==='block'){
+    m.style.display='none';
+  } else {
+    var html = '<a onclick="filterCat(0);toggleMob()">TÜM ÜRÜNLER</a>';
+    C().forEach(function(c){
+      html += '<a onclick="filterCat(' + c.id + ');toggleMob()">' + c.name + '</a>';
+    });
+    html += '<a onclick="goPage(\'contact\');toggleMob()">İletişim</a>';
+    m.innerHTML = html;
+    m.style.display = 'block';
+  }
+}
+
+function renderFooter(){
+  var html = '<div class="ft-grid">' +
+    '<div class="ft-col">' +
+      '<div class="ft-brand">' + S().brandName + '</div>' +
+      '<p class="ft-desc">' + S().about + '</p>' +
+      '<div class="ft-soc">' +
+        '<a href="https://instagram.com/' + S().instagram + '" target="_blank">IG</a>' +
+        '<a href="https://facebook.com/' + S().facebook + '" target="_blank">FB</a>' +
+      '</div>' +
+    '</div>' +
+    '<div class="ft-col">' +
+      '<h4>Kategoriler</h4>';
+      C().forEach(function(c){
+        html += '<a onclick="filterCat(' + c.id + ')">' + c.name + '</a>';
+      });
+    html += '</div>' +
+    '<div class="ft-col">' +
+      '<h4>İletişim</h4>' +
+      '<p>' + S().address + '</p>' +
+      '<p style="margin-top:10px;">Tel: ' + S().phone + '</p>' +
+      '<p>E-posta: ' + S().email + '</p>' +
+    '</div>' +
+  '</div>' +
+  '<div class="ft-bot">' +
+    '<span>&copy; ' + new Date().getFullYear() + ' ' + S().brandName + '. Tüm Hakları Saklıdır.</span>' +
+    '<span>Altyapı: <a href="https://wixmedya.com" target="_blank">WixMedya</a></span>' +
+  '</div>';
+  document.getElementById('ftEl').innerHTML = html;
+}
+
+function goHome(){
+  curPage = 'home';
+  curCat = 0;
+  searchQ = '';
+  renderNav();
+  render();
+}
+
+function filterCat(id){
+  curPage = 'home';
+  curCat = id;
+  searchQ = '';
+  renderNav();
+  render();
+}
+
+function goPage(p){
+  curPage = p;
+  renderNav();
+  render();
+}
+
+function render(){
+  window.scrollTo(0,0);
+  var main = document.getElementById('main');
+  
+  if(curPage === 'home'){
+    var html = '';
+    
+    // BANNER SLIDER
+    if(BN().length > 0 && curCat === 0 && !searchQ){
+      html += '<div class="slider-w">' +
+        '<div class="slides-t" id="slides">';
+        BN().forEach(function(b){
+          html += '<div class="slide"><img src="' + b.img + '" alt=""></div>';
+        });
+      html += '</div>' +
+        '<button class="s-arr s-prev" onclick="moveSlide(-1)">❮</button>' +
+        '<button class="s-arr s-next" onclick="moveSlide(1)">❯</button>' +
+        '<div class="s-dots" id="sDots"></div>' +
+      '</div>';
+    }
+    
+    // CAT BAR
+    html += '<div class="cat-bar"><div class="cat-bar-in">' +
+      '<button class="cb ' + (curCat===0?'on':'') + '" onclick="filterCat(0)">HEPSİ</button>';
+      C().forEach(function(c){
+        html += '<button class="cb ' + (curCat===c.id?'on':'') + '" onclick="filterCat(' + c.id + ')">' + c.name + '</button>';
+      });
+    html += '</div></div>';
+    
+    // PRODUCT GRID
+    var heading = 'Ürünlerimiz';
+    if(curCat > 0){
+      var matchingCat = C().find(function(x){return x.id===curCat;});
+      if(matchingCat) heading = matchingCat.name;
+    }
+    if(searchQ) heading = '"' + searchQ + '" için arama sonuçları';
+    
+    html += '<div class="sec">' +
+      '<div class="sec-hd"><h2>' + heading + '</h2></div>' +
+      '<div class="pg">';
+      
+      var filtered = P().filter(function(p){
+        if(searchQ){
+          return p.name.toLowerCase().indexOf(searchQ.toLowerCase()) > -1 || 
+                 p.code.toLowerCase().indexOf(searchQ.toLowerCase()) > -1;
+        }
+        if(curCat > 0) return p.catId === curCat;
+        return true;
+      });
+      
+      if(filtered.length === 0){
+        html += '<div style="grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--m);">Aradığınız kriterlere uygun ürün bulunamadı.</div>';
+      } else {
+        filtered.forEach(function(p){
+          var badgeHtml = p.badge ? '<div class="pc-bdg bn">' + p.badge + '</div>' : '';
+          var oldPriceHtml = p.oldPrice ? '<span class="pc-old">' + p.oldPrice.toLocaleString('tr-TR', {minimumFractionDigits:2}) + ' ₺</span>' : '';
+          
+          html += '<div class="pc" onclick="if(!event.target.closest(\'button\'))openModal(' + p.id + ')">' +
+            '<div class="pc-img">' +
+              badgeHtml +
+              (p.img ? '<img src="' + p.img + '" alt="' + p.name + '">' : '<div class="pc-no">Görsel Yok</div>') +
+            '</div>' +
+            '<div class="pc-body">' +
+              '<h3>' + p.name + '</h3>' +
+              '<div class="pc-code">' + p.code + '</div>' +
+              '<div class="pc-price-wrap">' +
+                '<span class="pc-price">' + p.price.toLocaleString('tr-TR', {minimumFractionDigits:2}) + ' ₺</span>' +
+                oldPriceHtml +
+              '</div>' +
+              '<div class="pc-unit">Fiyat / ' + p.unit + '</div>' +
+              '<div class="pc-foot">' +
+                '<button class="pc-btn pc-i" onclick="openModal(' + p.id + ')">İncele</button>' +
+                '<button class="pc-btn pc-q" onclick="addToCart(' + p.id + ')">Sepete Ekle</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        });
+      }
+      
+    html += '</div></div>';
+    main.innerHTML = html;
+    initSlider();
+    
+  } else if(curPage === 'contact'){
+    main.innerHTML = '<div class="pg-hd">' +
+      '<div class="pg-bc"><a onclick="goHome()">Anasayfa</a> / İletişim</div>' +
+      '<h1>İletişim Bilgileri</h1>' +
+    '</div>' +
+    '<div class="pg-body" style="max-width:800px;">' +
+      '<div class="bank" style="margin-bottom:24px;">' +
+        '<strong>Müşteri Hattı & WhatsApp</strong>' +
+        '<p style="font-size:18px;font-weight:600;color:var(--gold);margin-top:6px;">' + S().phone + '</p>' +
+      '</div>' +
+      '<div class="bank" style="margin-bottom:24px;">' +
+        '<strong>E-posta Adresi</strong>' +
+        '<p>' + S().email + '</p>' +
+      '</div>' +
+      '<div class="bank">' +
+        '<strong>Fabrika / Adres</strong>' +
+        '<p>' + S().address + '</p>' +
+      '</div>' +
+    '</div>';
+  } else if(curPage === 'checkout') {
+    var total = getCartTotal();
+    var qty = getCartQty();
+    
+    var html = '<div class="pg-hd">' +
+      '<div class="pg-bc"><a onclick="goHome()">Anasayfa</a> / Sipariş Tamamlama</div>' +
+      '<h1>Sipariş ve Ödeme Bilgileri</h1>' +
+    '</div>' +
+    '<div class="pg-body">' +
+      '<div class="checkout-layout">' +
+        // FORM PANEL
+        '<div class="co-form-panel">' +
+          '<h3 class="co-box-title" style="margin-bottom:24px;border:none;padding:0;">Teslimat Bilgileri</h3>' +
+          '<form id="checkoutForm" onsubmit="submitOrder(event)">' +
+            '<div class="co-form-group">' +
+              '<label>Adınız Soyadınız *</label>' +
+              '<input type="text" id="coName" class="co-input" required placeholder="Örn: Ahmet Yılmaz">' +
+            '</div>' +
+            '<div class="co-form-group">' +
+              '<label>Telefon Numaranız *</label>' +
+              '<input type="tel" id="coPhone" class="co-input" required placeholder="Örn: 0532 123 45 67">' +
+            '</div>' +
+            '<div class="co-form-group">' +
+              '<label>Teslimat Adresi *</label>' +
+              '<textarea id="coAddress" class="co-input" required rows="4" placeholder="Lütfen kargo/teslimat adresinizi detaylıca yazınız..."></textarea>' +
+            '</div>' +
+            '<div class="co-form-group">' +
+              '<label>Varsa Sipariş Notu</label>' +
+              '<textarea id="coNote" class="co-input" rows="2" placeholder="Siparişinizle ilgili belirtmek istediğiniz detaylar..."></textarea>' +
+            '</div>' +
+            '<button type="submit" class="checkout-btn" style="margin-top:10px;">' +
+              'Havale ile Siparişi Onayla' +
+            '</button>' +
+          '</form>' +
+        '</div>' +
+        
+        // SIDEBAR
+        '<div class="co-sidebar">' +
+          '<div class="co-box">' +
+            '<h3 class="co-box-title">Alışveriş Özeti</h3>';
+            CART.forEach(function(item) {
+              var p = P().find(function(x){return x.id===item.id;});
+              if(!p) return;
+              html += '<div class="co-summary-item">' +
+                '<span>' + item.qty + ' x ' + p.name + '</span>' +
+                '<strong>' + (p.price * item.qty).toLocaleString('tr-TR', {minimumFractionDigits:2}) + ' ₺</strong>' +
+              '</div>';
+            });
+            html += '<div class="co-summary-total">' +
+              '<span>Genel Toplam:</span>' +
+              '<span class="co-summary-total-price">' + total.toLocaleString('tr-TR', {minimumFractionDigits:2}) + ' ₺</span>' +
+            '</div>' +
+          '</div>' +
+          
+          '<div class="co-box">' +
+            '<h3 class="co-box-title">Havale / EFT Hesap Bilgileri</h3>' +
+            '<p style="font-size:12.5px;color:var(--m);line-height:1.6;margin-bottom:14px;">' +
+              'Siparişinizin işleme alınabilmesi için aşağıdaki banka hesabına sipariş tutarını göndermeniz gerekmektedir. Gönderim esnasında açıklama kısmına adınızı yazmayı unutmayınız.' +
+            '</p>' +
+            '<div class="co-iban-box" onclick="copyIban()">' +
+              '<strong>' + S().brandName + ' Banka Hesabı</strong>' +
+              '<p style="font-size:13px;margin-top:4px;color:var(--t);">' + S().ibanName + '</p>' +
+              '<div class="co-iban-val">' +
+                '<span id="ibanStr">' + S().iban + '</span>' +
+                '<span>Kopyala</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+    main.innerHTML = html;
+  } else if(curPage === 'order-success') {
+    var orderData = JSON.parse(localStorage.getItem('last_dekopanel_order') || '{}');
+    var total = parseFloat(orderData.total || 0);
+    
+    var html = '<div class="pg-hd" style="text-align:center;">' +
+      '<h1>Siparişiniz Alındı!</h1>' +
+    '</div>' +
+    '<div class="pg-body" style="max-width:700px;margin:0 auto;text-align:center;">' +
+      '<div style="margin-bottom:30px;display:flex;justify-content:center;">' +
+        '<div style="background:rgba(34,197,94,0.1);color:#22c55e;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;">✓</div>' +
+      '</div>' +
+      '<h2 style="font-family:\'Cormorant Garamond\',serif;font-size:26px;color:var(--w);margin-bottom:12px;">Sipariş Numaranız: #' + orderData.num + '</h2>' +
+      '<p style="font-size:14px;color:var(--t);line-height:1.7;margin-bottom:24px;">' +
+        'Sayın <strong>' + orderData.name + '</strong>, sipariş detaylarınız işletme sahibine iletilmek üzere hazırlanmıştır. ' +
+        'Havale işleminizi tamamladıktan sonra siparişinizi doğrulatmak için aşağıdaki yeşil butona basarak detayları WhatsApp\'tan gönderebilirsiniz.' +
+      '</p>' +
+      
+      '<div class="bank" style="text-align:left;border-radius:8px;margin-bottom:28px;">' +
+        '<strong style="font-size:11px;letter-spacing:1px;text-transform:uppercase;">Ödenecek Tutar</strong>' +
+        '<div style="font-family:\'Cormorant Garamond\',serif;font-size:36px;font-weight:700;color:var(--gold);margin:4px 0 14px;">' + total.toLocaleString('tr-TR', {minimumFractionDigits:2}) + ' ₺</div>' +
+        
+        '<strong style="font-size:11px;letter-spacing:1px;text-transform:uppercase;">Havale/EFT Yapılacak Banka Hesabı</strong>' +
+        '<div class="co-iban-box" onclick="copyIban()" style="background:var(--d2);border-color:rgba(232,88,10,0.2);margin-top:6px;">' +
+          '<strong>' + S().brandName + ' Banka Hesabı</strong>' +
+          '<p style="font-size:13px;color:var(--m);margin-top:2px;">' + S().ibanName + '</p>' +
+          '<div class="co-iban-val" style="background:var(--d3);">' +
+            '<span id="ibanStr">' + S().iban + '</span>' +
+            '<span>Kopyala</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      
+      '<a href="' + orderData.waLink + '" target="_blank" class="checkout-btn" style="background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;display:inline-flex;width:auto;padding:15px 32px;font-size:14px;margin-bottom:12px;">' +
+        'Siparişi WhatsApp\'tan Doğrula & Onayla' +
+      '</a>' +
+      '<div style="font-size:12px;color:var(--m);"><a onclick="goHome()" style="text-decoration:underline;cursor:pointer;">Alışverişe Devam Et</a></div>' +
+    '</div>';
+    main.innerHTML = html;
+  }
+}
+
+// ORDER SUBMISSION
+function submitOrder(e) {
+  e.preventDefault();
+  var name = document.getElementById('coName').value.trim();
+  var phone = document.getElementById('coPhone').value.trim();
+  var address = document.getElementById('coAddress').value.trim();
+  var note = document.getElementById('coNote').value.trim();
+  
+  if(!name || !phone || !address) {
+    alert('Lütfen zorunlu alanları doldurunuz.');
+    return;
+  }
+  
+  var total = getCartTotal();
+  var orderNum = Math.floor(100000 + Math.random() * 900000);
+  
+  var text = "🛍️ *KRALSOFT SİPARİŞİ (Havale/EFT)*\n";
+  text += "-----------------------------------------\n";
+  text += "👤 *Müşteri:* " + name + "\n";
+  text += "📞 *Telefon:* " + phone + "\n";
+  text += "📍 *Adres:* " + address + "\n";
+  if(note) text += "📝 *Sipariş Notu:* " + note + "\n";
+  text += "\n📦 *Sipariş Detayları (No: #" + orderNum + "):*\n";
+  
+  CART.forEach(function(item) {
+    var p = P().find(function(x){return x.id===item.id;});
+    if(!p) return;
+    text += "- " + item.qty + " adet x " + p.name + " (" + (p.code || 'Kodsuz') + ") - " + (p.price * item.qty).toLocaleString('tr-TR', {minimumFractionDigits:2}) + " ₺\n";
+  });
+  
+  text += "\n💵 *Toplam Ödenecek Tutar:* " + total.toLocaleString('tr-TR', {minimumFractionDigits:2}) + " ₺\n";
+  text += "-----------------------------------------\n";
+  text += "🏦 *Havale Yapılacak IBAN:* " + S().iban + "\n";
+  text += "👤 *Hesap Sahibi:* " + S().ibanName + "\n";
+  text += "-----------------------------------------\n";
+  text += "Lütfen havaleyi gerçekleştirdikten sonra bu mesajı gönderiniz.";
+  
+  var waLink = "https://wa.me/" + S().whatsapp + "?text=" + encodeURIComponent(text);
+  
+  var fd = new FormData();
+  fd.append('name', name);
+  fd.append('phone', phone);
+  fd.append('address', address);
+  fd.append('note', note);
+  fd.append('items', JSON.stringify(CART));
+  
+  fetch('api.php?action=create_order', {
+    method: 'POST',
+    body: fd
+  })
+  .then(function(res) { return res.json(); })
+  .then(function(data) {
+    if (data && data.ok) {
+      orderNum = data.order_id;
+      text = text.replace(/No: #\d+/, 'No: #' + orderNum);
+      waLink = "https://wa.me/" + S().whatsapp + "?text=" + encodeURIComponent(text);
+    }
+    proceed();
+  })
+  .catch(function() {
+    proceed();
+  });
+  
+  function proceed() {
+    localStorage.setItem('last_dekopanel_order', JSON.stringify({
+      num: orderNum,
+      name: name,
+      total: total,
+      waLink: waLink
+    }));
+    CART = [];
+    saveCart();
+    updateCartUI();
+    goPage('order-success');
+  }
+}
+
+function copyIban() {
+  var text = document.getElementById('ibanStr').textContent;
+  navigator.clipboard.writeText(text).then(function() {
+    alert('IBAN numarası panoya kopyalandı.');
+  }).catch(function() {
+    // Fallback
+    var input = document.createElement('input');
+    input.setAttribute('value', text);
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('copy');
+    document.body.removeChild(input);
+    alert('IBAN numarası panoya kopyalandı.');
+  });
+}
+
+// SLIDER FUNCTIONS
+function initSlider(){
+  var s = document.getElementById('slides');
+  if(!s) return;
+  var count = BN().length;
+  var dotsEl = document.getElementById('sDots');
+  var dotsHtml = '';
+  for(var i=0; i<count; i++){
+    dotsHtml += '<div class="s-dot ' + (i===0?'on':'') + '" onclick="goSlide(' + i + ')"></div>';
+  }
+  dotsEl.innerHTML = dotsHtml;
+  slideIdx = 0;
+  clearInterval(slideInt);
+  slideInt = setInterval(function(){ moveSlide(1); }, 6000);
+}
+
+function goSlide(idx){
+  var s = document.getElementById('slides');
+  if(!s) return;
+  var count = BN().length;
+  if(idx >= count) idx = 0;
+  if(idx < 0) idx = count - 1;
+  slideIdx = idx;
+  s.style.transform = 'translateX(-' + (slideIdx * 100) + '%)';
+  var dots = document.querySelectorAll('.s-dot');
+  dots.forEach(function(d, i){
+    if(i===slideIdx) d.classList.add('on');
+    else d.classList.remove('on');
+  });
+}
+
+function moveSlide(dir){
+  goSlide(slideIdx + dir);
+}
+
+// MODAL CONTROLLERS
+function openModal(id) {
+  var p = P().find(function(x){return x.id === id;});
+  if(!p) return;
+  
+  var modal = document.getElementById('prodModal');
+  var body = document.getElementById('modalBody');
+  
+  var allImgs = [p.img];
+  if(p.extraImgs) {
+    p.extraImgs.forEach(function(img){ allImgs.push(img); });
+  }
+  
+  var galleryHtml = '<div class="modal-main-img" id="modalMainImg"><img src="' + p.img + '" alt=""></div>';
+  if(allImgs.length > 1) {
+    galleryHtml += '<div class="modal-thumbs">';
+    allImgs.forEach(function(img, i){
+      galleryHtml += '<div class="modal-thumb ' + (i===0?'act':'') + '" onclick="setModalImg(this, \'' + img + '\')"><img src="' + img + '" alt=""></div>';
+    });
+    galleryHtml += '</div>';
+  }
+  
+  var oldPriceHtml = p.oldPrice ? '<span class="m-old">' + p.oldPrice.toLocaleString('tr-TR', {minimumFractionDigits:2}) + ' ₺</span>' : '';
+  
+  var infoHtml = '<div class="modal-info">' +
+    '<h1 class="m-name">' + p.name + '</h1>' +
+    '<div class="m-code">Ürün Kodu: ' + (p.code || 'Belirtilmemiş') + '</div>' +
+    '<div class="m-price-wrap">' +
+      '<span class="m-price">' + p.price.toLocaleString('tr-TR', {minimumFractionDigits:2}) + ' ₺</span>' +
+      oldPriceHtml +
+    '</div>' +
+    '<div class="m-unit">Fiyat / ' + p.unit + '</div>' +
+    '<div class="m-desc">' + p.desc + '</div>' +
+    '<button class="wa-big" onclick="addToCart(' + p.id + '); closeModal();">Sepete Ekle</button>' +
+    '<a class="wa-big wa-secondary" href="https://wa.me/' + S().whatsapp + '?text=' + encodeURIComponent('Merhaba, ' + p.name + ' (' + p.code + ') hakkında bilgi alabilir miyim?') + '" target="_blank">' +
+      'WhatsApp ile Bilgi Al' +
+    '</a>' +
+  '</div>';
+  
+  body.innerHTML = galleryHtml + infoHtml;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function setModalImg(thumbEl, imgUrl) {
+  var main = document.getElementById('modalMainImg').querySelector('img');
+  if(main) main.src = imgUrl;
+  
+  var thumbs = document.querySelectorAll('.modal-thumb');
+  thumbs.forEach(function(t){ t.classList.remove('act'); });
+  thumbEl.classList.add('act');
+}
+
+function closeModal() {
+  var modal = document.getElementById('prodModal');
+  if(modal) modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// SEARCH
+function liveSearch(val){
+  var drop = document.getElementById('srchDrop');
+  if(!val.trim()){
+    drop.classList.remove('open');
+    return;
+  }
+  var matches = P().filter(function(p){
+    return p.name.toLowerCase().indexOf(val.toLowerCase()) > -1 || 
+           p.code.toLowerCase().indexOf(val.toLowerCase()) > -1;
+  }).slice(0, 5);
+  
+  if(matches.length === 0){
+    drop.innerHTML = '<div style="padding:12px;font-size:12.5px;color:var(--m);text-align:center;">Sonuç bulunamadı.</div>';
+  } else {
+    var html = '';
+    matches.forEach(function(p){
+      html += '<div class="srch-item" onclick="openModal(' + p.id + '); closeSrch();">' +
+        '<img src="' + p.img + '" alt="">' +
+        '<div>' +
+          '<div class="si-name">' + p.name + '</div>' +
+          '<div class="si-price">' + p.price.toLocaleString('tr-TR', {minimumFractionDigits:2}) + ' ₺</div>' +
+        '</div>' +
+      '</div>';
+    });
+    drop.innerHTML = html;
+  }
+  drop.classList.add('open');
+}
+
+function doSearch(){
+  var val = document.getElementById('srchInp').value;
+  if(val.trim()){
+    searchQ = val;
+    curPage = 'home';
+    curCat = 0;
+    closeSrch();
+    render();
+  }
+}
+
+function closeSrch(){
+  document.getElementById('srchDrop').classList.remove('open');
+}
+
+// APP INITIALIZATION
+loadCart();
+renderNav();
+render();
+renderFooter();
+updateCartUI();
+</script>
+</body>
+</html>
+
